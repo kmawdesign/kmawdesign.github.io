@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="img/favicon-k.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<title>Katie Williamson — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* Condensed PDF portfolio, styled to match the website. Generated from js/data.js —
+     run the export command in README to rebuild portfolio.pdf.
+     Colors match the website: cobalt accents, chartreuse on the contact page. */
+  @page { size: 11in 8.5in; margin: 0; }
+  :root { --ink: #18181b; --muted: #6b6b70; --line: #e4e4e7; --soft: #f5f5f4; --accent: #1f2bea; --dark: #1f2bea; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #888; }
+  body { font-family: "DM Sans", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 11in; height: 8.5in; background: #fff; position: relative; overflow: hidden; page-break-after: always; margin: 0 auto; padding: .55in .6in; }
+  @media screen { .page { margin: 0.3in auto; box-shadow: 0 4px 30px rgba(0,0,0,.3); } }
+  .label { font-family: "DM Mono", monospace; font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .accent { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -.01em; }
+  h1, h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1.02; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: .12in; margin-bottom: .3in; border-bottom: 1px solid var(--line); }
+  .head h2 { font-size: 20pt; letter-spacing: -.02em; }
+  .meta { display: grid; gap: .12in .25in; border-top: 1px solid var(--line); padding-top: .14in; font-size: 9pt; line-height: 1.4; }
+  .meta .label { display: block; margin-bottom: 2px; }
+  .foot { position: absolute; left: .6in; right: .6in; bottom: .32in; display: flex; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 8px; font-size: 10pt; font-weight: 500; color: var(--accent); }
+  .brand i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 7.5pt; font-weight: 600; }
+
+  /* cover */
+  .cover { display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { display: flex; justify-content: space-between; align-items: center; }
+  .cover .status { display: inline-flex; align-items: center; gap: 7px; font-size: 9.5pt; color: var(--muted); margin-bottom: .25in; }
+  .cover .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .cover h1 { font-size: 58pt; max-width: 8in; }
+  .cover .intro { margin-top: .25in; font-size: 12pt; color: var(--muted); max-width: 5.6in; line-height: 1.5; }
+  .cover .meta { grid-template-columns: repeat(3, 1fr); }
+
+  /* about */
+  .about .inner { display: grid; grid-template-columns: 2.9in 1fr; gap: .5in; }
+  .about img { width: 100%; height: 3.7in; object-fit: cover; filter: grayscale(1); border-radius: 8px; }
+  .about p { font-size: 9.5pt; line-height: 1.5; color: #3f3f46; margin-bottom: .08in; }
+  .about p:first-child { font-size: 14pt; line-height: 1.3; color: var(--ink); font-weight: 500; letter-spacing: -.015em; }
+  .about .meta { grid-template-columns: 1fr 1fr; margin-top: .14in; font-size: 8.5pt; }
+  .about .block { margin-top: .16in; }
+  .about .exp div { display: grid; grid-template-columns: 2.3in 1.7in 1fr; gap: .1in; padding: 3px 0; border-top: 1px solid var(--line); font-size: 8.5pt; }
+  .about .exp div:last-child { border-bottom: 1px solid var(--line); }
+  .about .exp b { font-weight: 500; }
+  .about .exp .label { text-align: right; white-space: nowrap; }
+  .about .lists { display: grid; grid-template-columns: 1fr 1fr; gap: .3in; }
+  .about ul { list-style: none; font-size: 8.5pt; line-height: 1.6; margin-top: 3px; }
+  .about ul.tools { columns: 1; }
+
+  /* index */
+  .index ol { list-style: none; columns: 2; column-gap: .5in; }
+  .index li { display: grid; grid-template-columns: .4in 1fr auto; align-items: baseline; padding: .1in 0; border-bottom: 1px solid var(--line); font-size: 12pt; font-weight: 500; letter-spacing: -.01em; break-inside: avoid; }
+  .index li .tags { font-size: 8pt; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+
+  /* project */
+  .proj { display: grid; grid-template-columns: 3.4in 1fr; gap: .35in; padding: .45in .45in .45in .6in; }
+  .proj .side { display: flex; flex-direction: column; gap: .12in; }
+  .proj h2 { font-size: 24pt; }
+  .proj .sum { font-size: 10pt; line-height: 1.45; color: var(--muted); }
+  .proj .meta { grid-template-columns: 1fr 1fr; font-size: 8.5pt; }
+  .proj .txt { font-size: 8.2pt; line-height: 1.45; color: #3f3f46; }
+  .proj .txt b { display: block; font-family: "DM Mono"; font-weight: 400; font-size: 6.8pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: .08in 0 1px; }
+  .proj .imgs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 58% 1fr; gap: 8px; height: 7.6in; }
+  .proj .imgs div { overflow: hidden; background: #fff; border-radius: 8px; }
+  .proj .imgs div:first-child { grid-column: span 2; }
+  .proj .imgs img { width: 100%; height: 100%; object-fit: cover; }
+  .proj .imgs .fit img { object-fit: contain; padding: 5%; }
+  .proj .imgs .fit.bleed img { padding: 0; }
+  .proj .imgs.wide { grid-template-rows: auto auto auto; align-content: center; }
+  .proj .imgs div.strip { grid-column: span 2; display: flex; gap: 8px; background: none; border-radius: 0; }
+  .proj .imgs div.strip img { width: 0; min-width: 0; height: auto; object-fit: cover; border-radius: 8px; }
+  .proj .imgs.wide div:first-child { align-self: start; background: none; }
+  .proj .imgs.wide div:first-child img { height: auto; aspect-ratio: 2392 / 912; display: block; border-radius: 8px; }
+
+  /* contact */
+  .contact { background: var(--dark); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .contact .label { color: rgba(255,255,255,.65); }
+  .contact .brand { color: #fff; }
+  .contact h2 { font-size: 58pt; max-width: 7in; }
+  .contact h2 .accent { color: #e4fa5c; }
+  .contact .email { display: inline-block; margin-top: .3in; font-size: 18pt; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 3px; }
+  .contact .links { display: flex; gap: .3in; margin-top: .3in; font-size: 9.5pt; color: rgba(255,255,255,.85); }
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="js/data.js?v=1795827238"></script>
+<script>
+(function () {
+  const S = SITE, P = PROJECTS;
+  const pad = n => String(n).padStart(2, "0");
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const first = s => (String(s).match(/^.*?[.!?](\s|$)/) || [s])[0];
+  const sm = src => src.replace("img/", "img/sm/");
+  const brand = `<div class="brand">${esc(S.name)}</div>`;
+  const foot = n => `<div class="foot label"><span>${esc(S.name)} — Portfolio</span><span>${n}</span></div>`;
+  const pages = [];
+
+  pages.push(`<section class="page cover">
+    <div class="top">${brand}<span class="label">Portfolio ${new Date().getFullYear()}</span></div>
+    <div>
+      <p class="status"><i></i>Open to new roles</p>
+      <h1>Visual design that <span class="accent">resonates.</span></h1>
+      <p class="intro">${esc(S.intro)}</p>
+    </div>
+    <div class="meta">
+      <div><span class="label">Currently</span>${esc(S.title)}, Sur la table</div>
+      <div><span class="label">Based in</span>${esc(S.location)}</div>
+      <div><span class="label">Contact</span>${esc(S.email)}</div>
+    </div>
+  </section>`);
+
+  pages.push(`<section class="page about">
+    <div class="head"><h2>About</h2><span class="label">${esc(S.location)}</span></div>
+    <div class="inner">
+      <img src="${sm(S.portrait)}" alt="">
+      <div>
+        ${S.about.map(p => `<p>${esc(p)}</p>`).join("")}
+        ${S.facts ? `<div class="meta">${S.facts.map(([k, v]) => `<div><span class="label">${esc(k)}</span>${esc(v)}</div>`).join("")}</div>` : ""}
+        ${S.experience ? `<div class="block"><span class="label">Experience</span><div class="exp">${S.experience.map(([r, c, d]) => `<div><b>${esc(r)}</b><span>${esc(c)}</span><span class="label">${esc(d)}</span></div>`).join("")}</div></div>` : ""}
+        <div class="block lists">
+          <div><span class="label">What I do</span><ul>${S.skills.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
+          <div><span class="label">Tools</span><ul class="tools">${S.tools.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
+        </div>
+      </div>
+    </div>
+    ${foot("02")}
+  </section>`);
+
+  pages.push(`<section class="page index">
+    <div class="head"><h2>Selected work</h2><span class="label">${pad(P.length)} projects</span></div>
+    <ol>${P.map((p,i) => `<li><span class="label">${pad(i+1)}</span><span>${esc(p.title)}</span><span class="tags">${esc(p.tags.join(" · "))}</span></li>`).join("")}</ol>
+    ${foot("03")}</section>`);
+
+  P.forEach((p, i) => {
+    const rest = p.gallery.filter(g => g.src && g.src !== p.cover);
+    const ordered = rest.filter(g => !g.fit).concat(rest.filter(g => g.fit));
+    const imgs = [{ src: p.pdfCover || p.cover, pos: p.cardPosition }].concat(p.pdfImages || ordered).slice(0, p.coverWide ? 5 : 3);
+    const imgGrid = list => `<div class="imgs${p.coverWide ? " wide" : ""}">${list.map(g => g.row ? `<div class="strip">${g.row.map(r => `<img src="${sm(r.src)}" alt="" style="flex:${r.ratio};aspect-ratio:${r.ratio}">`).join("")}</div>` : `<div class="${g.fit ? "fit" : ""}${g.bleed ? " bleed" : ""}"${g.ratio ? ` style="aspect-ratio:${g.ratio}"` : ""}><img src="${sm(g.src)}" alt=""${g.pos ? ` style="object-position:${g.pos}"` : ""}></div>`).join("")}</div>`;
+    const credits = p.credits ? `<b>Credits</b>${p.credits.map(esc).join(" · ")}` : "";
+    const text = `<b>Challenge</b>${esc(p.challenge.split(/(?<=[.?])\s/).slice(0,2).join(" "))}<b>Approach</b>${esc(p.approach.split(/(?<=\.)\s/).slice(0,2).join(" "))}${p.outcome ? `<b>Outcome</b>${esc(first(p.outcome))}` : ""}${credits}`;
+    pages.push(`<section class="page proj">
+      <div class="side">
+        <span class="label">${pad(i+1)} — ${esc(p.tags.join(" · "))}</span>
+        <h2>${esc(p.title)}</h2>
+        <p class="sum">${esc(p.summary)}</p>
+        ${p.hideMeta ? "" : `<div class="meta"><div><span class="label">Client</span>${esc(p.client)}</div><div><span class="label">Year</span>${esc(p.year)}</div>${p.role ? `<div style="grid-column:span 2"><span class="label">Role</span>${esc(p.role)}</div>` : ""}</div>`}
+        <div class="txt">${text}</div>
+      </div>
+      ${imgGrid(imgs)}
+    </section>`);
+  });
+
+  pages.push(`<section class="page contact">
+    <div class="foot label" style="position:static"><span>Contact</span><span>${esc(S.location)}</span></div>
+    <div>
+      <h2>Let's make something <span class="accent">great.</span></h2>
+      <a class="email" href="mailto:${esc(S.email)}">${esc(S.email)}</a>
+      <div class="links">${S.linkedin ? `<span>LinkedIn — ${esc(S.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</span>` : ""}${S.instagram ? `<span>Instagram — @kmawdesign</span>` : ""}</div>
+    </div>
+    <div class="brand">${esc(S.name)} · ${esc(S.title)}</div>
+  </section>`);
+
+  document.getElementById("doc").innerHTML = pages.join("");
+})();
+</script>
+</body>
+</html>
