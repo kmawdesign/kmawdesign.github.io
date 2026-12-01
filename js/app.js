@@ -227,8 +227,7 @@
     let i = 0;
     setInterval(() => {
       const cur = els[i];
-      cur.classList.remove("on"); cur.classList.add("off");
-      setTimeout(() => cur.classList.remove("off"), 700);
+      cur.classList.remove("on");
       i = (i + 1) % els.length;
       els[i].classList.add("on");
       box.setAttribute("aria-label", VERBS[i][0]);
