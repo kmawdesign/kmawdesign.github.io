@@ -61,7 +61,7 @@
       <section class="hero" id="top">
         <div class="wrap">
           <p class="status"><i></i>Open to new roles</p>
-          <h1>Visual design that <span class="verbs" role="img" aria-label="connects">${VERBS.map(([w, W, H], k) => `<span class="verb${k ? "" : " on"}" style="-webkit-mask-image:url(img/verbs/${w}.png);mask-image:url(img/verbs/${w}.png);aspect-ratio:${W}/${H};height:${Math.min(1.5, 4.2 * H / W).toFixed(3)}em"></span>`).join("")}</span></h1>
+          <h1>Visual design that <span class="verbs" role="img" aria-label="connects">${VERBS.map(([w, W, H], k) => `<span class="scrap${k ? "" : " on"}"><span class="paper" style="clip-path:${torn()}"><span class="verb" style="-webkit-mask-image:url(img/verbs/${w}.png);mask-image:url(img/verbs/${w}.png);aspect-ratio:${W}/${H};height:${Math.min(1.1, 3.5 * H / W).toFixed(3)}em"></span></span></span>`).join("")}</span></h1>
           <p class="hero-intro">${esc(S.intro)}</p>
           <div class="hero-meta">
             <div><span class="label">Currently</span>${esc(S.title)}, Sur la table</div>
@@ -218,20 +218,45 @@
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   }
 
-  // Hero headline: hand-lettered verbs (img/verbs) rotate in one after another.
-  // Shapes are used as masks and filled with the site cobalt in CSS.
+  // Hero headline: each hand-lettered verb sits on a torn paper scrap; a new
+  // scrap drops onto the pile every few seconds, building a small messy stack.
   function rotateVerbs() {
     const box = document.querySelector(".verbs");
-    if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const els = [...box.querySelectorAll(".verb")];
-    let i = 0;
+    if (!box) return;
+    const scraps = [...box.querySelectorAll(".scrap")];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const place = (s) => {
+      s.style.setProperty("--r", `${rnd(-4.5, 4.5).toFixed(1)}deg`);
+      s.style.setProperty("--x", `${rnd(-0.12, 0.3).toFixed(2)}em`);
+      s.style.setProperty("--y", `${rnd(-0.06, 0.08).toFixed(2)}em`);
+    };
+    place(scraps[0]); scraps[0].style.setProperty("--r", "-2deg");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const KEEP = 4; // scraps visible in the pile
+    const pile = [scraps[0]];
+    let i = 0, z = 1;
     setInterval(() => {
-      const cur = els[i];
-      cur.classList.remove("on");
-      i = (i + 1) % els.length;
-      els[i].classList.add("on");
+      i = (i + 1) % scraps.length;
+      const s = scraps[i];
+      s.classList.remove("gone", "drop", "on");
+      place(s);
+      s.style.zIndex = ++z;
+      void s.offsetWidth; // restart the drop animation
+      s.classList.add("on", "drop");
+      pile.push(s);
+      while (pile.length > KEEP) { const old = pile.shift(); old.classList.add("gone"); old.classList.remove("on"); }
       box.setAttribute("aria-label", VERBS[i][0]);
-    }, 2400);
+    }, 2600);
+  }
+
+  // Random torn-paper outline for clip-path (jagged edges all around)
+  function torn() {
+    const p = [], j = (a) => (a + (Math.random() - 0.5) * 3.2).toFixed(1);
+    for (let x = 0; x <= 100; x += 5) p.push(`${x}% ${j(2.5)}%`);
+    for (let y = 8; y <= 92; y += 12) p.push(`${j(98)}% ${y}%`);
+    for (let x = 100; x >= 0; x -= 5) p.push(`${x}% ${j(97.5)}%`);
+    for (let y = 92; y >= 8; y -= 12) p.push(`${j(2)}% ${y}%`);
+    return `polygon(${p.join(",")})`;
   }
 
   function headerOnScroll() {

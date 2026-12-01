@@ -223,8 +223,18 @@ a { color: inherit; text-decoration: none; }
 .p-hero.tight { padding-bottom: clamp(1rem, 2vw, 1.5rem); }
 .p-story.tight { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
 
-/* Hero: hand-lettered verbs slide out from under the left edge (clipped) and back under it (images used as masks, filled cobalt) */
-.verbs { position: relative; display: block; width: 4.6em; height: 1.5em; margin-top: 0; overflow: hidden; }
-.verb { position: absolute; left: 0; top: 50%; background: var(--cobalt); -webkit-mask-position: left center; mask-position: left center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; transform: translate(calc(-100% - 0.15em), -50%); transition: transform 0.5s cubic-bezier(.6,0,.4,1); }
-.verb.on { transform: translate(0, -50%); transition-delay: 0.45s; }
-@media (prefers-reduced-motion: reduce) { .verb { transition: none; } }
+
+/* Hero: hand-lettered verbs on torn paper scraps, dropped into a small pile */
+.verbs { position: relative; display: block; width: 4.6em; height: 1.65em; margin-top: 0.28em; }
+.scrap { position: absolute; left: 0; top: 0; display: none; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, -2deg)); filter: drop-shadow(0 0.03em 0.05em rgba(24,24,27,.18)) drop-shadow(0 0.01em 0.01em rgba(24,24,27,.12)); }
+.scrap.on, .scrap.gone { display: block; }
+.paper { display: block; padding: 0.16em 0.3em 0.2em; background: #fdfcf8 linear-gradient(170deg, #fffefb 0%, #f6f3ec 100%); }
+.verb { display: block; background: var(--cobalt); -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.scrap.drop { animation: scrap-drop 0.55s cubic-bezier(.3,1.3,.5,1) both; }
+@keyframes scrap-drop {
+  0% { opacity: 0; transform: translate(calc(var(--x, 0) + 0.08em), calc(var(--y, 0) - 0.3em)) rotate(calc(var(--r, 0deg) + 8deg)) scale(1.18); }
+  12% { opacity: 1; }
+  100% { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scale(1); }
+}
+.scrap.gone { animation: scrap-gone 0.5s ease both; }
+@keyframes scrap-gone { to { opacity: 0; } }
