@@ -1,6 +1,8 @@
 (function () {
   const S = window.SITE, P = window.PROJECTS;
   const $ = (sel) => document.querySelector(sel);
+  // Hand-lettered headline words: [name, width, height] of img/verbs/<name>.png
+  const VERBS = [["connects", 1252, 327], ["delights", 1324, 499], ["resonates", 1279, 406], ["sings", 1277, 370], ["invites", 1358, 243], ["lingers", 1064, 555], ["sticks", 1138, 424], ["shines", 1194, 448], ["surprises", 1410, 453], ["inspires", 1353, 415], ["engages", 1314, 376], ["comforts", 1405, 329], ["celebrates", 1296, 330], ["adapts", 1117, 504], ["pops", 934, 385]];
   const pad = (n) => String(n).padStart(2, "0");
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -59,7 +61,7 @@
       <section class="hero" id="top">
         <div class="wrap">
           <p class="status"><i></i>Open to new roles</p>
-          <h1>Visual design that <span class="accent verb" aria-live="off"><span class="verb-word">connects</span><span class="caret" aria-hidden="true"></span>.</span></h1>
+          <h1>Visual design that <span class="verbs" role="img" aria-label="connects">${VERBS.map(([w, W, H], k) => `<span class="verb${k ? "" : " on"}" style="-webkit-mask-image:url(img/verbs/${w}.png);mask-image:url(img/verbs/${w}.png);aspect-ratio:${W}/${H};height:${Math.min(1.5, 4.2 * H / W).toFixed(3)}em"></span>`).join("")}</span></h1>
           <p class="hero-intro">${esc(S.intro)}</p>
           <div class="hero-meta">
             <div><span class="label">Currently</span>${esc(S.title)}, Sur la table</div>
@@ -216,25 +218,21 @@
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   }
 
-  // Hero headline: cycle through verbs ("Visual design that ___.")
+  // Hero headline: hand-lettered verbs (img/verbs) rotate in one after another.
+  // Shapes are used as masks and filled with the site cobalt in CSS.
   function rotateVerbs() {
-    const el = document.querySelector(".verb-word");
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const verbs = ["connects", "delights", "sparks", "sings", "sells", "charms", "invites", "resonates", "lingers", "sticks", "shines", "surprises", "inspires", "works", "welcomes", "engages", "persuades", "celebrates", "comforts", "pops"];
-    // Typewriter: hold, delete letter by letter, type the next verb
+    const box = document.querySelector(".verbs");
+    if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = [...box.querySelectorAll(".verb")];
     let i = 0;
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    (async function loop() {
-      for (;;) {
-        await wait(1800);
-        let w = el.textContent;
-        while (w.length) { w = w.slice(0, -1); el.textContent = w; await wait(45); }
-        await wait(250);
-        i = (i + 1) % verbs.length;
-        const next = verbs[i];
-        for (let k = 1; k <= next.length; k++) { el.textContent = next.slice(0, k); await wait(90); }
-      }
-    })();
+    setInterval(() => {
+      const cur = els[i];
+      cur.classList.remove("on"); cur.classList.add("off");
+      setTimeout(() => cur.classList.remove("off"), 700);
+      i = (i + 1) % els.length;
+      els[i].classList.add("on");
+      box.setAttribute("aria-label", VERBS[i][0]);
+    }, 2400);
   }
 
   function headerOnScroll() {
