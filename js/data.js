@@ -122,6 +122,8 @@ window.PROJECTS = [
       { heading: "Flat dieline — Blackberry Sage label", sub: true },
       { src: "img/cocktail-dieline-blackberry.jpg", fit: true, ratio: "41/20", col: "1 / span 4", style: "--pad: 2%;" },
       { src: "img/cocktail-blackberry-sage-silo.jpg", fit: true, ratio: "1/1", col: "5 / span 2", style: "--pad: 0;" },
+      { heading: "Process — illustration" },
+      { src: "img/cocktail-sketch-moscow-mule.jpg", size: "half", ratio: "1100/1400" },
     ],
   },
   {
