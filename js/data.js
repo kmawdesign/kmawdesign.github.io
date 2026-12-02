@@ -45,6 +45,86 @@ window.SITE = {
 
 window.PROJECTS = [
   {
+    slug: "mariana-velasquez",
+    title: "Mariana Velásquez × Sur la table",
+    short: "Mariana Velásquez",
+    client: "Sur la table",
+    year: "2025–26",
+    role: "Lead Designer",
+    tags: ["Campaign", "Packaging", "Signage"],
+    color: "#2b3fa8",
+    cover: "img/mariana-hero-banner-v4.jpg", // flat-lay with the collab lockup, extended so the lockup is centered
+    pdfCover: "img/mariana-hero-lockup.jpg", // taller version for the PDF page
+    card: "img/mariana-card-lips.jpg", // home-page card: Mariana with the red lip
+    cardPosition: "40% 50%",
+    coverFull: true,
+    summary:
+      "For Those Who Set the Table — joyful, creative, confident. A collaboration with chef and cookbook author Mariana Velásquez, from the first concept to launch in stores.",
+    challenge:
+      "Sur la table partnered with Mariana Velásquez — a Colombian chef, food stylist, cookbook author and lifestyle tastemaker — on a design-forward tabletop collection launching alongside her new cookbook, Revel. The creative objective was to build a mini brand within the Sur la table brand: a distinct point of view, channeling Mariana's worldly, artfully curated style, that still lives seamlessly in our world. It needed to speak to the cooks who see hosting as self-expression — two-thirds of Americans consider hosting at home a form of self-expression and inclusion.",
+    approach:
+      "The creative platform, For Those Who Set the Table, puts the spotlight on the host: \"To set the table is to open a door. To offer a piece of yourself.\" From there I built a cohesive storytelling ecosystem so every touchpoint felt intentional and unmistakably part of the collaboration — starting with the partnership wordmark, then carrying it across care tags and backstamps, salad plate box packaging, napkin hangtags, stickers and thank-you cards, in-store display and signage, a cookbook mark and the digital media booklet.",
+    outcome:
+      "A joyful, confident mini brand that brought the collection to life everywhere customers met it — on the shelf, at the table, in the store and in the press.",
+    skills: ["Collab Lockup", "Packaging", "Signage", "Digital Media Doc", "Marketing Swag"],
+    credits: ["Kerry Franz — Art Direction", "Mariana Velásquez — Collaborator"],
+    gallery: [
+      { src: "img/mariana-velasquez-mariana-velasquez-bts-1025-1526e-hires.jpg", size: "full" },
+      { heading: "Packaging" },
+      { src: "img/mariana-box-3d.jpg", size: "half" },
+      { src: "img/mariana-napkin.jpg", size: "half" },
+      { heading: "Media slick" },
+      { src: "img/mariana-velasquez-marianamedia-01.jpg", size: "half", ratio: "2000/1545" },
+      { src: "img/mariana-velasquez-marianamedia-03.jpg", size: "half", ratio: "2000/1545" },
+      { src: "img/mariana-media-04.jpg", size: "half", ratio: "2000/1545" },
+      { src: "img/mariana-media-05.jpg", size: "half", ratio: "2000/1545" },
+      { heading: "Marketing assets" },
+      { src: "img/mariana-stationery-v3.jpg", size: "full", ratio: "1600/970" }, // stickers + notecards together
+      { heading: "Signage" },
+      { src: "img/mariana-velasquez-table-2-mariana.jpg", size: "full", fit: true },
+      { heading: "Process — unused lockup directions" },
+      { src: "img/mariana-velasquez-lockup-exploratoin-4x-asset-1-4x.jpg", size: "third", fit: true, shrink: true },
+      { src: "img/mariana-velasquez-lockup-exploratoin-4x-asset-3-4x.jpg", size: "third", fit: true, shrink: true },
+      { src: "img/mariana-velasquez-lockup-exploratoin-4x-asset-5-4x.jpg", size: "third", fit: true, shrink: true },
+      { heading: "Design team with Mariana" },
+      { src: "img/mariana-hero-team.jpg", size: "full", ratio: "2600/1516" }, // design review with Mariana
+    ],
+  },
+  {
+    slug: "cocktail-mixers",
+    title: "Craft Cocktail Concentrates",
+    short: "Cocktail Concentrates",
+    client: "Sur la table",
+    year: "2024",
+    role: "Lead Designer",
+    tags: ["Packaging", "Illustration"],
+    color: "#1f6b4f",
+    cover: "img/cocktail-mixers-8393209-0425-03i-e.jpg",
+    summary:
+      "Modern Heirloom Elixir — apothecary, premium, natural. A packaging refresh that turned an everyday mixer into something you want to display on your bar cart.",
+    challenge:
+      "Sur la table's cocktail mixers matched its private-label packaging look but lacked the consumer's perspective on the food category — food products have different design needs than a spatula or a stainless steel pan. So what makes someone want to buy a cocktail mixer, and how do we signal that value while staying true to the Sur la table brand? The goal: align the packaging with Sur la table's sophisticated, intentional, high-quality reputation while meeting what customers look for in a mixer.",
+    approach:
+      "Customer insights guided the concept: health and wellness are top of mind, mocktails are on the rise, nostalgia drives trends, and people are searching for comfort in daily life. I renamed the line Craft Cocktail Concentrates to reflect its higher concentration and all-natural ingredients. Flavor cues come forward through color and illustration, differentiating each bottle on shelf and creating a sensory experience that lets customers taste the product without opening it. Inspired by luxury liquor labels, gold filigree and a custom die-cut deepen the handcrafted feel.",
+    outcome:
+      "Each side panel includes instructions for both a perfect cocktail and an equally perfect mocktail — showing that Sur la table values healthier options and the many ways its customers use the product. The system extends to cocktail rimming sugars and salts.",
+    skills: ["Concepting", "Presentation Design", "Graphic Design", "Illustration", "Production Design"],
+    credits: ["Jin Mi Noren — Art Direction", "Kim Arispe — Creative Direction", "Blanca Martinez — Photography"],
+    gallery: [
+      { src: "img/cocktail-grapefruit-wide.jpg", size: "full", ratio: "4388/2300" },
+      { src: "img/cocktail-mixers-8393209-0425-01i-esq.jpg", size: "half" },
+      { src: "img/cocktail-espresso-martini-sq.jpg", size: "half" },
+      { heading: "The collection" },
+      { src: "img/cocktail-lineup-v2.jpg", size: "full", ratio: "2000/1440" }, // 9 silos, 5 over 4
+      { heading: "Cocktail rimmers", sub: true },
+      { src: "img/cocktail-mixers-8670697-0624-01i-s-base.jpg", size: "half", fit: true, ratio: "2000/1837", style: "--pad: 4%; --pos: 50% 100%;" },
+      { src: "img/cocktail-mixers-8670713-0624-01i-s-base.jpg", size: "half", fit: true, ratio: "2000/1837", style: "--pad: 4%; --pos: 50% 100%;" },
+      { heading: "Flat dieline — Blackberry Sage label", sub: true },
+      { src: "img/cocktail-dieline-blackberry.jpg", fit: true, ratio: "41/20", col: "1 / span 4", style: "--pad: 2%;" },
+      { src: "img/cocktail-blackberry-sage-silo.jpg", fit: true, ratio: "1/1", col: "5 / span 2", style: "--pad: 0;" },
+    ],
+  },
+  {
     slug: "rubicon-performance",
     title: "Rubicon Performance",
     short: "Rubicon Performance",
@@ -141,86 +221,6 @@ window.PROJECTS = [
     pdfImages: [
       { src: "img/aoc-artwork.jpg" },
       { src: "img/ouichef-product.jpg" },
-    ],
-  },
-  {
-    slug: "cocktail-mixers",
-    title: "Craft Cocktail Concentrates",
-    short: "Cocktail Concentrates",
-    client: "Sur la table",
-    year: "2024",
-    role: "Lead Designer",
-    tags: ["Packaging", "Illustration"],
-    color: "#1f6b4f",
-    cover: "img/cocktail-mixers-8393209-0425-03i-e.jpg",
-    summary:
-      "Modern Heirloom Elixir — apothecary, premium, natural. A packaging refresh that turned an everyday mixer into something you want to display on your bar cart.",
-    challenge:
-      "Sur la table's cocktail mixers matched its private-label packaging look but lacked the consumer's perspective on the food category — food products have different design needs than a spatula or a stainless steel pan. So what makes someone want to buy a cocktail mixer, and how do we signal that value while staying true to the Sur la table brand? The goal: align the packaging with Sur la table's sophisticated, intentional, high-quality reputation while meeting what customers look for in a mixer.",
-    approach:
-      "Customer insights guided the concept: health and wellness are top of mind, mocktails are on the rise, nostalgia drives trends, and people are searching for comfort in daily life. I renamed the line Craft Cocktail Concentrates to reflect its higher concentration and all-natural ingredients. Flavor cues come forward through color and illustration, differentiating each bottle on shelf and creating a sensory experience that lets customers taste the product without opening it. Inspired by luxury liquor labels, gold filigree and a custom die-cut deepen the handcrafted feel.",
-    outcome:
-      "Each side panel includes instructions for both a perfect cocktail and an equally perfect mocktail — showing that Sur la table values healthier options and the many ways its customers use the product. The system extends to cocktail rimming sugars and salts.",
-    skills: ["Concepting", "Presentation Design", "Graphic Design", "Illustration", "Production Design"],
-    credits: ["Jin Mi Noren — Art Direction", "Kim Arispe — Creative Direction", "Blanca Martinez — Photography"],
-    gallery: [
-      { src: "img/cocktail-grapefruit-wide.jpg", size: "full", ratio: "4388/2300" },
-      { src: "img/cocktail-mixers-8393209-0425-01i-esq.jpg", size: "half" },
-      { src: "img/cocktail-espresso-martini-sq.jpg", size: "half" },
-      { heading: "The collection" },
-      { src: "img/cocktail-lineup-v2.jpg", size: "full", ratio: "2000/1440" }, // 9 silos, 5 over 4
-      { heading: "Cocktail rimmers", sub: true },
-      { src: "img/cocktail-mixers-8670697-0624-01i-s-base.jpg", size: "half", fit: true, ratio: "2000/1837", style: "--pad: 4%; --pos: 50% 100%;" },
-      { src: "img/cocktail-mixers-8670713-0624-01i-s-base.jpg", size: "half", fit: true, ratio: "2000/1837", style: "--pad: 4%; --pos: 50% 100%;" },
-      { heading: "Flat dieline — Blackberry Sage label", sub: true },
-      { src: "img/cocktail-dieline-blackberry.jpg", fit: true, ratio: "41/20", col: "1 / span 4", style: "--pad: 2%;" },
-      { src: "img/cocktail-blackberry-sage-silo.jpg", fit: true, ratio: "1/1", col: "5 / span 2", style: "--pad: 0;" },
-    ],
-  },
-  {
-    slug: "mariana-velasquez",
-    title: "Mariana Velásquez × Sur la table",
-    short: "Mariana Velásquez",
-    client: "Sur la table",
-    year: "2025–26",
-    role: "Lead Designer",
-    tags: ["Campaign", "Packaging", "Signage"],
-    color: "#2b3fa8",
-    cover: "img/mariana-hero-banner-v4.jpg", // flat-lay with the collab lockup, extended so the lockup is centered
-    pdfCover: "img/mariana-hero-lockup.jpg", // taller version for the PDF page
-    card: "img/mariana-card-lips.jpg", // home-page card: Mariana with the red lip
-    cardPosition: "40% 50%",
-    coverFull: true,
-    summary:
-      "For Those Who Set the Table — joyful, creative, confident. A collaboration with chef and cookbook author Mariana Velásquez, from the first concept to launch in stores.",
-    challenge:
-      "Sur la table partnered with Mariana Velásquez — a Colombian chef, food stylist, cookbook author and lifestyle tastemaker — on a design-forward tabletop collection launching alongside her new cookbook, Revel. The creative objective was to build a mini brand within the Sur la table brand: a distinct point of view, channeling Mariana's worldly, artfully curated style, that still lives seamlessly in our world. It needed to speak to the cooks who see hosting as self-expression — two-thirds of Americans consider hosting at home a form of self-expression and inclusion.",
-    approach:
-      "The creative platform, For Those Who Set the Table, puts the spotlight on the host: \"To set the table is to open a door. To offer a piece of yourself.\" From there I built a cohesive storytelling ecosystem so every touchpoint felt intentional and unmistakably part of the collaboration — starting with the partnership wordmark, then carrying it across care tags and backstamps, salad plate box packaging, napkin hangtags, stickers and thank-you cards, in-store display and signage, a cookbook mark and the digital media booklet.",
-    outcome:
-      "A joyful, confident mini brand that brought the collection to life everywhere customers met it — on the shelf, at the table, in the store and in the press.",
-    skills: ["Collab Lockup", "Packaging", "Signage", "Digital Media Doc", "Marketing Swag"],
-    credits: ["Kerry Franz — Art Direction", "Mariana Velásquez — Collaborator"],
-    gallery: [
-      { src: "img/mariana-velasquez-mariana-velasquez-bts-1025-1526e-hires.jpg", size: "full" },
-      { heading: "Packaging" },
-      { src: "img/mariana-box-3d.jpg", size: "half" },
-      { src: "img/mariana-napkin.jpg", size: "half" },
-      { heading: "Media slick" },
-      { src: "img/mariana-velasquez-marianamedia-01.jpg", size: "half", ratio: "2000/1545" },
-      { src: "img/mariana-velasquez-marianamedia-03.jpg", size: "half", ratio: "2000/1545" },
-      { src: "img/mariana-media-04.jpg", size: "half", ratio: "2000/1545" },
-      { src: "img/mariana-media-05.jpg", size: "half", ratio: "2000/1545" },
-      { heading: "Marketing assets" },
-      { src: "img/mariana-stationery-v3.jpg", size: "full", ratio: "1600/970" }, // stickers + notecards together
-      { heading: "Signage" },
-      { src: "img/mariana-velasquez-table-2-mariana.jpg", size: "full", fit: true },
-      { heading: "Process — unused lockup directions" },
-      { src: "img/mariana-velasquez-lockup-exploratoin-4x-asset-1-4x.jpg", size: "third", fit: true, shrink: true },
-      { src: "img/mariana-velasquez-lockup-exploratoin-4x-asset-3-4x.jpg", size: "third", fit: true, shrink: true },
-      { src: "img/mariana-velasquez-lockup-exploratoin-4x-asset-5-4x.jpg", size: "third", fit: true, shrink: true },
-      { heading: "Design team with Mariana" },
-      { src: "img/mariana-hero-team.jpg", size: "full", ratio: "2600/1516" }, // design review with Mariana
     ],
   },
   {
