@@ -17,7 +17,7 @@ window.SITE = {
   resume: "resume.pdf", // replace site/resume.pdf with a newer copy whenever you update it
   headline: ["Packaging, brand", "& illustration", "that p*ps."], // "*" becomes a starburst
   intro:
-    "I'm a senior graphic designer with five years of in-house retail experience in signage, packaging and brand systems — partnering across teams to bring campaigns and product launches to life in store.",
+    "I'm a senior graphic designer with five years of in-house retail experience in signage, packaging and brand systems.",
   // About copy is from your previous site (katiewdesign.com/about).
   about: [
     "I'm a Seattle-based graphic designer who loves turning ideas into clear, thoughtful visual design.",
