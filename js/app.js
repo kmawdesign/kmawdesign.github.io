@@ -114,7 +114,7 @@
       .map(([h, t]) => `<div class="reveal"><h3 class="label">${h}</h3><p>${esc(t)}</p></div>`).join("");
 
     const gallery = p.gallery.map((g) => g.carousel ? carouselHTML(g) : g.spacer ? `<div class="g-spacer"></div>` : g.split ? `<figure class="g ${g.size || "half"} split reveal"><div class="split-pat" style="background-image:url(${g.split})"></div><img src="${g.src}" alt="${esc(p.title)}" loading="lazy"${g.h ? ` style="max-height:${g.h}"` : ""}></figure>` : g.heading ? `<div class="g-head${g.first ? " first" : ""}${g.sub ? " sub" : ""}"><span class="label">${esc(g.heading)}</span>${g.note ? `<p class="g-note">${esc(g.note)}</p>` : ""}</div>` : `
-      <figure class="g ${g.size || "full"}${g.fit ? " fit" : ""}${g.shrink ? " shrink" : ""} reveal"${(g.ratio || g.col || g.style) ? ` style="${g.ratio ? `aspect-ratio:${g.ratio};` : ""}${g.col ? `grid-column:${g.col};` : ""}${g.style || ""}"` : ""}><img src="${g.src}" alt="${esc(p.title)}" loading="lazy"></figure>`).join("");
+      <figure class="g ${g.size || "full"}${g.fit ? " fit" : ""}${g.shrink ? " shrink" : ""}${g.center ? " center" : ""} reveal"${(g.ratio || g.col || g.style) ? ` style="${g.ratio ? `aspect-ratio:${g.ratio};` : ""}${g.col ? `grid-column:${g.col};` : ""}${g.style || ""}"` : ""}><img src="${g.src}" alt="${esc(p.title)}" loading="lazy"></figure>`).join("");
 
     $("#app").innerHTML = `
       ${header()}
