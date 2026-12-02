@@ -2,7 +2,7 @@
   const S = window.SITE, P = window.PROJECTS;
   const $ = (sel) => document.querySelector(sel);
   // Headline verbs, typed out in turn
-  const VERBS = [["connects", 1252, 327], ["delights", 1324, 499], ["resonates", 1279, 406], ["sings", 1277, 370], ["invites", 1358, 243], ["lingers", 1064, 555], ["sticks", 1138, 424], ["shines", 1194, 448], ["surprises", 1410, 453], ["inspires", 1353, 415], ["engages", 1314, 376], ["comforts", 1405, 329], ["celebrates", 1296, 330], ["adapts", 1117, 504], ["pops", 934, 385]];
+  const VERBS = [["adapts", 1117, 504], ["connects", 1252, 327], ["delights", 1324, 499], ["resonates", 1279, 406], ["sings", 1277, 370], ["invites", 1358, 243], ["lingers", 1064, 555], ["sticks", 1138, 424], ["shines", 1194, 448], ["surprises", 1410, 453], ["inspires", 1353, 415], ["engages", 1314, 376], ["comforts", 1405, 329], ["celebrates", 1296, 330], ["pops", 934, 385]];
   const pad = (n) => String(n).padStart(2, "0");
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -61,7 +61,7 @@
       <section class="hero" id="top">
         <div class="wrap">
           <p class="status"><i></i>Open to new roles</p>
-          <h1>Visual design that <span class="accent typed" aria-live="off">${VERBS.map((v) => `<span class="ghost" aria-hidden="true">${v[0]}.</span>`).join("")}<span class="live"><span class="verb-word">connects</span><span class="caret" aria-hidden="true"></span>.</span></span></h1>
+          <h1>Visual design that <span class="accent typed" aria-live="off">${VERBS.map((v) => `<span class="ghost" aria-hidden="true">${v[0]}.</span>`).join("")}<span class="live"><span class="verb-word">${VERBS[0][0]}</span><span class="caret" aria-hidden="true"></span>.</span></span></h1>
           <p class="hero-intro">${esc(S.intro)}</p>
         </div>
       </section>
