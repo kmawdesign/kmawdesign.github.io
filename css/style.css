@@ -40,8 +40,8 @@ a { color: inherit; text-decoration: none; }
 
 /* ============ Hero ============ */
 .hero { padding: clamp(3rem, 6vw, 5rem) 0 clamp(1rem, 2vw, 1.5rem); }
-.status { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; color: var(--muted); margin-bottom: 1.75rem; }
-.status i { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(228,250,92,0.35); }
+.status { display: inline-block; font-size: 0.95rem; line-height: 1.35; color: var(--ink); background: var(--lime); padding: 0.1em 0.3em; margin-bottom: 1.75rem; }
+.status i { display: none; }
 .hero h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; max-width: 16ch; }
 .hero h1 .accent { letter-spacing: -0.02em; }
 .hero-intro { margin-top: 1.75rem; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--muted); max-width: 52ch; line-height: 1.55; }
