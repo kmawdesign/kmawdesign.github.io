@@ -1,7 +1,7 @@
 (function () {
   const S = window.SITE, P = window.PROJECTS;
   const $ = (sel) => document.querySelector(sel);
-  // Hand-lettered headline words: [name, width, height] of img/verbs/<name>.png
+  // Headline verbs, typed out in turn
   const VERBS = [["connects", 1252, 327], ["delights", 1324, 499], ["resonates", 1279, 406], ["sings", 1277, 370], ["invites", 1358, 243], ["lingers", 1064, 555], ["sticks", 1138, 424], ["shines", 1194, 448], ["surprises", 1410, 453], ["inspires", 1353, 415], ["engages", 1314, 376], ["comforts", 1405, 329], ["celebrates", 1296, 330], ["adapts", 1117, 504], ["pops", 934, 385]];
   const pad = (n) => String(n).padStart(2, "0");
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -61,7 +61,7 @@
       <section class="hero" id="top">
         <div class="wrap">
           <p class="status"><i></i>Open to new roles</p>
-          <h1>Visual design that <span class="verbs" role="img" aria-label="connects">${VERBS.map(([w, W, H], k) => `<span class="scrap${k ? "" : " on"}"><span class="paper" style="clip-path:${torn()}"><span class="verb" style="-webkit-mask-image:url(img/verbs/${w}.png);mask-image:url(img/verbs/${w}.png);aspect-ratio:${W}/${H};height:${Math.min(1.1, 3.5 * H / W).toFixed(3)}em"></span></span></span>`).join("")}</span></h1>
+          <h1>Visual design that <span class="accent typed" aria-live="off"><span class="verb-word">connects</span><span class="caret" aria-hidden="true"></span>.</span></h1>
           <p class="hero-intro">${esc(S.intro)}</p>
           <div class="hero-meta">
             <div><span class="label">Currently</span>${esc(S.title)}, Sur la table</div>
@@ -218,45 +218,24 @@
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   }
 
-  // Hero headline: each hand-lettered verb sits on a torn paper scrap; a new
-  // scrap drops onto the pile every few seconds, building a small messy stack.
+  // Hero headline: type out each verb, pause, backspace it, type the next.
   function rotateVerbs() {
-    const box = document.querySelector(".verbs");
-    if (!box) return;
-    const scraps = [...box.querySelectorAll(".scrap")];
-    const rnd = (a, b) => a + Math.random() * (b - a);
-    const place = (s) => {
-      s.style.setProperty("--r", `${rnd(-4.5, 4.5).toFixed(1)}deg`);
-      s.style.setProperty("--x", `${rnd(-0.12, 0.3).toFixed(2)}em`);
-      s.style.setProperty("--y", `${rnd(-0.06, 0.08).toFixed(2)}em`);
+    const el = document.querySelector(".verb-word");
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const words = VERBS.map((v) => v[0]);
+    let i = 0, n = words[0].length, del = true;
+    const tick = () => {
+      const w = words[i];
+      if (del) {
+        n--; el.textContent = w.slice(0, n);
+        if (n === 0) { del = false; i = (i + 1) % words.length; return setTimeout(tick, 250); }
+        return setTimeout(tick, 45);
+      }
+      n++; el.textContent = w.slice(0, n);
+      if (n === w.length) { del = true; return setTimeout(tick, 2000); }
+      setTimeout(tick, 80 + Math.random() * 60);
     };
-    place(scraps[0]); scraps[0].style.setProperty("--r", "-2deg");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const KEEP = 4; // scraps visible in the pile
-    const pile = [scraps[0]];
-    let i = 0, z = 1;
-    setInterval(() => {
-      i = (i + 1) % scraps.length;
-      const s = scraps[i];
-      s.classList.remove("gone", "drop", "on");
-      place(s);
-      s.style.zIndex = ++z;
-      void s.offsetWidth; // restart the drop animation
-      s.classList.add("on", "drop");
-      pile.push(s);
-      while (pile.length > KEEP) { const old = pile.shift(); old.classList.add("gone"); old.classList.remove("on"); }
-      box.setAttribute("aria-label", VERBS[i][0]);
-    }, 2600);
-  }
-
-  // Random torn-paper outline for clip-path (jagged edges all around)
-  function torn() {
-    const p = [], j = (a) => (a + (Math.random() - 0.5) * 3.2).toFixed(1);
-    for (let x = 0; x <= 100; x += 5) p.push(`${x}% ${j(2.5)}%`);
-    for (let y = 8; y <= 92; y += 12) p.push(`${j(98)}% ${y}%`);
-    for (let x = 100; x >= 0; x -= 5) p.push(`${x}% ${j(97.5)}%`);
-    for (let y = 92; y >= 8; y -= 12) p.push(`${j(2)}% ${y}%`);
-    return `polygon(${p.join(",")})`;
+    setTimeout(tick, 2000);
   }
 
   function headerOnScroll() {
