@@ -195,19 +195,20 @@ a { color: inherit; text-decoration: none; }
 
 /* Click-through gallery */
 .carousel { position: relative; background: var(--paper); outline: none; overflow: visible; border-radius: 0; }
-.car-track { position: relative; height: min(78vh, 760px); }
-.car-slide { position: absolute; inset: 0; padding: 0 64px; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
-.car-slide.on { opacity: 1; pointer-events: auto; }
-.carousel .car-slide img { width: auto; height: auto; max-width: 100%; max-height: 100%;object-fit: contain; border-radius: var(--radius); }
-.car-btn { position: absolute; top: calc(min(78vh, 760px) / 2); transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 1.1rem; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.car-view { overflow: hidden; }
+.car-track { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); height: min(78vh, 760px); width: max-content; transition: transform 0.55s cubic-bezier(.25,.8,.25,1); will-change: transform; }
+.car-slide { flex: none; height: 100%; display: flex; align-items: center; opacity: 0.35; cursor: pointer; transition: opacity 0.45s ease; }
+.car-slide.on { opacity: 1; cursor: default; }
+.carousel .car-slide img { display: block; height: 100%; width: auto; max-width: min(72vw, 980px); object-fit: contain; border-radius: var(--radius); }
+.car-btn { position: absolute; z-index: 2; top: calc(min(78vh, 760px) / 2); transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 1.1rem; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 .car-btn:hover, .car-btn:focus-visible { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
 .car-btn.car-prev { left: 0; } .car-btn.car-next { right: 0; }
 .car-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
 .car-dots { display: flex; gap: 8px; }
 .car-dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; transition: background 0.2s, transform 0.2s; }
 .car-dots button.on { background: var(--cobalt); transform: scale(1.25); }
-.carousel:focus-visible .car-track { outline: 2px solid var(--cobalt); outline-offset: 6px; border-radius: var(--radius); }
-@media (max-width: 640px) { .car-track { height: 70vh; } .car-btn { top: calc(70vh / 2); width: 40px; height: 40px; } }
+.carousel:focus-visible .car-view { outline: 2px solid var(--cobalt); outline-offset: 6px; border-radius: var(--radius); }
+@media (max-width: 640px) { .car-track { height: 56vh; gap: 0.75rem; } .carousel .car-slide img { max-width: 64vw; } .car-btn { top: calc(56vh / 2); width: 40px; height: 40px; } }
 
 /* Click-to-zoom viewer */
 .zoomable { cursor: zoom-in; }

@@ -154,11 +154,13 @@
     window.scrollTo(0, 0);
   }
 
-  // Click-through gallery: { carousel: [src, ...] }
+  // Click-through gallery: { carousel: [src, ...] }. Slides sit on a strip with the
+  // neighbours peeking in at each side; the set is rendered three times so it loops.
   function carouselHTML(g) {
     const n = g.carousel.length;
+    const slide = (s, k, copy) => `<div class="car-slide${copy ? " car-clone" : ""}" data-k="${k}"${copy ? ' aria-hidden="true"' : ""}><img src="${s}" alt="${copy ? "" : `${esc(g.label || "Illustration")} ${k + 1} of ${n}`}"></div>`;
     return `<figure class="g full carousel reveal" tabindex="0" aria-roledescription="carousel" aria-label="${esc(g.label || "Gallery")}">
-      <div class="car-track">${g.carousel.map((s, k) => `<div class="car-slide${k ? "" : " on"}" aria-hidden="${k ? "true" : "false"}"><img src="${s}" alt="${esc(g.label || "Illustration")} ${k + 1} of ${n}" loading="${k ? "lazy" : "eager"}"></div>`).join("")}</div>
+      <div class="car-view"><div class="car-track">${[1, 0, 1].map((copy) => g.carousel.map((s, k) => slide(s, k, copy)).join("")).join("")}</div></div>
       <button class="car-btn car-prev" aria-label="Previous">←</button><button class="car-btn car-next" aria-label="Next">→</button>
       <div class="car-foot"><div class="car-dots">${g.carousel.map((_, k) => `<button aria-label="Go to ${k + 1}"${k ? "" : ' class="on"'}></button>`).join("")}</div><span class="label car-count">01 / ${pad(n)}</span></div>
     </figure>`;
@@ -166,27 +168,39 @@
 
   function initCarousels() {
     document.querySelectorAll(".carousel").forEach((c) => {
-      const slides = [...c.querySelectorAll(".car-slide")], dots = [...c.querySelectorAll(".car-dots button")], count = c.querySelector(".car-count");
-      let i = 0;
-      const go = (k) => {
-        i = (k + slides.length) % slides.length;
-        slides.forEach((s, j) => { s.classList.toggle("on", j === i); s.setAttribute("aria-hidden", j === i ? "false" : "true"); });
+      const view = c.querySelector(".car-view"), track = c.querySelector(".car-track");
+      const slides = [...c.querySelectorAll(".car-slide")], n = slides.length / 3;
+      const dots = [...c.querySelectorAll(".car-dots button")], count = c.querySelector(".car-count");
+      let v = n; // index into the tripled strip; the middle copy is n..2n-1
+      const place = (animate) => {
+        track.style.transition = animate ? "" : "none";
+        const s = slides[v];
+        track.style.transform = `translateX(${view.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2)}px)`;
+        slides.forEach((el, j) => el.classList.toggle("on", j === v));
+        const i = v % n;
         dots.forEach((d, j) => d.classList.toggle("on", j === i));
-        count.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
+        count.textContent = `${pad(i + 1)} / ${pad(n)}`;
+        if (!animate) { void track.offsetWidth; track.style.transition = ""; }
       };
-      c.querySelector(".car-prev").addEventListener("click", () => go(i - 1));
-      c.querySelector(".car-next").addEventListener("click", () => go(i + 1));
-      dots.forEach((d, j) => d.addEventListener("click", () => go(j)));
-      c.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(i - 1); if (e.key === "ArrowRight") go(i + 1); });
+      const go = (to) => { v = to; place(true); };
+      track.addEventListener("transitionend", (e) => { if (e.target !== track) return; if (v < n || v >= 2 * n) { v = n + (v % n); place(false); } });
+      c.querySelector(".car-prev").addEventListener("click", () => go(v - 1));
+      c.querySelector(".car-next").addEventListener("click", () => go(v + 1));
+      dots.forEach((d, j) => d.addEventListener("click", () => go(n + j)));
+      slides.forEach((s, j) => s.addEventListener("click", () => { if (j !== v) go(j); }));
+      c.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(v - 1); if (e.key === "ArrowRight") go(v + 1); });
       let x0 = null;
       c.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-      c.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+      c.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(v + (dx < 0 ? 1 : -1)); x0 = null; });
+      c.querySelectorAll("img").forEach((im) => { if (!im.complete) im.addEventListener("load", () => place(false)); });
+      window.addEventListener("resize", () => place(false));
+      place(false);
     });
   }
 
   // Click-to-zoom viewer (projects with lightbox: true)
   function initLightbox() {
-    const imgs = [...document.querySelectorAll(".p-gallery img")];
+    const imgs = [...document.querySelectorAll(".p-gallery img")].filter((im) => !im.closest(".car-clone"));
     if (!imgs.length) return;
     const box = document.createElement("div");
     box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Image viewer"); box.hidden = true;
@@ -197,7 +211,7 @@
     const show = (k) => { i = (k + imgs.length) % imgs.length; big.src = imgs[i].currentSrc || imgs[i].src; big.alt = imgs[i].alt; count.textContent = `${pad(i + 1)} / ${pad(imgs.length)}`; };
     const open = (k) => { last = document.activeElement; show(k); box.hidden = false; document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); };
     const close = () => { box.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); };
-    imgs.forEach((im, k) => { im.classList.add("zoomable"); im.addEventListener("click", () => open(k)); });
+    imgs.forEach((im, k) => { im.classList.add("zoomable"); im.addEventListener("click", () => { const s = im.closest(".car-slide"); if (!s || s.classList.contains("on")) open(k); }); });
     box.querySelector(".lb-close").addEventListener("click", close);
     box.querySelector(".lb-prev").addEventListener("click", (e) => { e.stopPropagation(); show(i - 1); });
     box.querySelector(".lb-next").addEventListener("click", (e) => { e.stopPropagation(); show(i + 1); });
