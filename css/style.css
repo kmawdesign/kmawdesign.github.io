@@ -225,7 +225,9 @@ a { color: inherit; text-decoration: none; }
 
 
 /* Hero: typed italic verb with blinking caret */
-.typed { white-space: nowrap; }
+.typed { display: inline-grid; white-space: nowrap; }
+.typed > * { grid-area: 1 / 1; }
+.typed .ghost { visibility: hidden; }
 .caret { display: inline-block; width: 0.05em; height: 0.82em; margin: 0 0.06em 0 0.04em; background: var(--cobalt); vertical-align: -0.04em; animation: caret-blink 1s steps(1) infinite; }
 @keyframes caret-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret { display: none; } }
