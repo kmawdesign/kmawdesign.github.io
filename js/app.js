@@ -63,11 +63,6 @@
           <p class="status"><i></i>Open to new roles</p>
           <h1>Visual design that <span class="accent typed" aria-live="off">${VERBS.map((v) => `<span class="ghost" aria-hidden="true">${v[0]}.</span>`).join("")}<span class="live"><span class="verb-word">connects</span><span class="caret" aria-hidden="true"></span>.</span></span></h1>
           <p class="hero-intro">${esc(S.intro)}</p>
-          <div class="hero-meta">
-            <div><span class="label">Currently</span>${esc(S.title)}, Sur la table</div>
-            <div><span class="label">Based in</span>${esc(S.location)}</div>
-            <div><span class="label">Contact</span><a class="link" href="mailto:${esc(S.email)}">${esc(S.email)}</a></div>
-          </div>
         </div>
       </section>
 

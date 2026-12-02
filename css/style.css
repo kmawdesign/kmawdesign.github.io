@@ -39,7 +39,7 @@ a { color: inherit; text-decoration: none; }
 .site-nav a:hover { color: var(--ink); }
 
 /* ============ Hero ============ */
-.hero { padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(1rem, 2vw, 1.5rem); }
+.hero { padding: clamp(3rem, 6vw, 5rem) 0 clamp(1rem, 2vw, 1.5rem); }
 .status { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; color: var(--muted); margin-bottom: 1.75rem; }
 .status i { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(228,250,92,0.35); }
 .hero h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; max-width: 16ch; }
@@ -51,6 +51,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ============ Sections ============ */
 .section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+#work { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
 .section-head h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 500; letter-spacing: -0.02em; }
 
