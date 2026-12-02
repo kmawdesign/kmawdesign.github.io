@@ -39,7 +39,7 @@ window.SITE = {
     ["Junior Graphic Designer, Signage & Packaging", "Sur la table", "Dec 2021 – Sep 2022"],
     ["Graphic Design Intern", "Yesler B2B Marketing Agency", "May – Aug 2019"],
   ],
-  portrait: "img/about-me-b-w-mariana-velasquez-bts-1025-1591e-hires-2.jpg",
+  portrait: "img/about-me-blue.jpg",
   favicon: "img/favicon-k.svg",
 };
 
