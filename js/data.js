@@ -171,6 +171,9 @@ window.PROJECTS = [
       { src: "img/rubicon-p18.jpg", size: "half", ratio: "1670/1294" },
       { src: "img/rubicon-p19.jpg", size: "half", ratio: "1670/1294" },
       { src: "img/rubicon-usage-v2.jpg", size: "full", ratio: "2400/998" },
+      { heading: "Process — logo sketches" },
+      { src: "img/rubicon-sketch-1.jpg", size: "half", ratio: "1600/2100" },
+      { src: "img/rubicon-sketch-2.jpg", size: "half", ratio: "1600/2100" },
     ],
   },
   {
