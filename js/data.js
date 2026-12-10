@@ -39,7 +39,7 @@ window.SITE = {
     ["Junior Graphic Designer, Signage & Packaging", "Sur la table", "Dec 2021 – Sep 2022"],
     ["Graphic Design Intern", "Yesler B2B Marketing Agency", "May – Aug 2019"],
   ],
-  portrait: "img/about-me-blue.jpg",
+  portrait: "img/about-me-color.jpg",
   favicon: "img/favicon-k.svg",
 };
 
