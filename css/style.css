@@ -348,3 +348,13 @@ body { font-size: 17px; letter-spacing: -0.005em; }
 .hero h1 { font-size: clamp(3.6rem, 10vw, 9.5rem); }
 .hero-top { margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
 .hero { padding-bottom: clamp(2.5rem, 4vw, 3.25rem); }
+/* Top section: light blue with black type, dark-blue typed verb */
+.hero { background: var(--sky); color: var(--ink); }
+.hero h1 .accent { color: var(--cobalt); }
+.hero .caret { background: var(--cobalt); }
+.hero-top { color: var(--ink); border-bottom-color: var(--ink); }
+.hero-intro { color: var(--ink); }
+[data-page="index"] .site-header:not(.scrolled) { background: var(--sky); }
+[data-page="index"] .site-header:not(.scrolled) .brand { color: var(--ink); }
+[data-page="index"] .site-header:not(.scrolled) .site-nav a { color: var(--ink); border-color: var(--ink); }
+[data-page="index"] .site-header:not(.scrolled) .site-nav a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
