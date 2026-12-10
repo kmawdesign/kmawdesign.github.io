@@ -243,3 +243,101 @@ a { color: inherit; text-decoration: none; }
 .caret { display: inline-block; width: 0.05em; height: 0.82em; margin: 0 0.06em 0 0.04em; background: var(--cobalt); vertical-align: -0.04em; animation: caret-blink 1s steps(1) infinite; }
 @keyframes caret-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret { display: none; } }
+
+
+/* =====================================================================
+   Editorial refresh — big tight grotesk + narrow serif caps, flat color
+   blocks, pill controls, tiny uppercase corner labels, rounded panels.
+   ===================================================================== */
+:root {
+  --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --radius: 16px;
+  --line: #dcdcdf;
+}
+body { font-size: 17px; letter-spacing: -0.005em; }
+.label { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; color: var(--muted); }
+.display { font-family: var(--serif); font-weight: 400; text-transform: uppercase; letter-spacing: -0.012em; line-height: 0.86; }
+
+/* Header: bold name + pill nav */
+.site-header .wrap { height: 64px; }
+.brand { font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; font-size: 0.95rem; color: var(--ink); }
+.site-nav { gap: 0.4rem; font-size: 0.72rem; }
+.site-nav a { color: var(--ink); text-transform: uppercase; font-weight: 500; letter-spacing: 0.01em; border: 1px solid currentColor; border-radius: 999px; padding: 0.3em 0.85em; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.site-nav a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+[data-page="index"] .site-header:not(.scrolled) .site-nav a { color: #fff; border-color: rgba(255,255,255,0.7); }
+[data-page="index"] .site-header:not(.scrolled) .site-nav a:hover { background: #fff; color: var(--cobalt); border-color: #fff; }
+
+/* Hero: oversized uppercase grotesk with the italic serif verb */
+.hero { padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem); }
+.hero-top { display: flex; justify-content: space-between; gap: 1rem; color: rgba(255,255,255,0.75); padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.3); margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+.hero h1 { font-size: clamp(3rem, 8.4vw, 8.4rem); font-weight: 600; text-transform: uppercase; letter-spacing: -0.05em; line-height: 0.88; max-width: none; }
+.hero h1 .accent { text-transform: none; font-size: 1.08em; letter-spacing: -0.015em; line-height: 0.8; }
+.hero-foot { margin-top: clamp(2rem, 4vw, 3.25rem); }
+.hero-intro { margin-top: 0; font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.35; letter-spacing: -0.01em; color: #fff; max-width: 40ch; }
+.status { margin-top: 2rem; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.01em; white-space: nowrap; }
+
+/* Section heads: narrow serif caps */
+.section-head { align-items: flex-end; border-bottom: 1px solid var(--ink); padding-bottom: 0.9rem; }
+.section-head h2 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; font-size: clamp(3rem, 8vw, 7.5rem); letter-spacing: -0.012em; line-height: 0.82; }
+.section-head .label { color: var(--ink); padding-bottom: 0.35rem; }
+
+/* Work cards */
+.card-media { background: var(--soft); }
+.card-meta { align-items: flex-start; padding-top: 0.9rem; }
+.card-title { font-family: var(--serif); font-weight: 400; text-transform: uppercase; font-size: clamp(1.7rem, 2.6vw, 2.4rem); letter-spacing: -0.01em; line-height: 0.9; gap: 0.7rem; }
+.card-title .num { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; color: var(--ink); transform: translateY(-0.9em); }
+.card-title .arrow { font-family: var(--sans); font-size: 0.6em; }
+.card-tags { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.01em; color: var(--ink); padding-top: 0.35rem; }
+
+/* About: flat light-blue block, bold grotesk lead */
+.about { background: var(--sky); color: var(--ink); }
+.about .section-head { border-color: var(--ink); }
+.about .label { color: rgba(0,0,0,0.62); }
+.about .section-head .label { color: var(--ink); }
+.about-copy p { color: var(--ink); }
+.about-copy p:first-child { font-size: clamp(1.6rem, 2.7vw, 2.3rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 0.8em; }
+.facts, .experience li, .experience li:last-child { border-color: rgba(0,0,0,0.25); }
+.experience b { font-weight: 600; }
+
+/* Contact: serif caps statement */
+.contact h2 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; font-size: clamp(3.4rem, 9vw, 8.5rem); letter-spacing: -0.012em; line-height: 0.84; max-width: 12ch; }
+.contact h2 .accent { text-transform: none; }
+.contact-email { font-weight: 500; letter-spacing: -0.02em; }
+.contact-links { gap: 0.5rem; }
+.contact-links a { border: 1px solid rgba(255,255,255,0.6); border-radius: 999px; padding: 0.4em 1em; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.01em; background: none; transition: background 0.2s, color 0.2s; }
+.contact-links a:hover { background: #fff; color: var(--cobalt); }
+
+/* Project page */
+.p-hero h1 { font-family: var(--serif); font-weight: 400; text-transform: uppercase; font-size: clamp(3.2rem, 8.5vw, 8rem); letter-spacing: -0.012em; line-height: 0.84; max-width: 13ch; margin: 1rem 0 1.5rem; }
+.p-hero .summary { color: var(--ink); font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.35; letter-spacing: -0.01em; max-width: 46ch; }
+.p-meta { border-top-color: var(--ink); }
+.p-back { border: 1px solid var(--ink); border-radius: 999px; padding: 0.3em 0.85em; color: var(--ink); background: none; transition: background 0.2s, color 0.2s; }
+.p-back:hover { background: var(--ink); color: #fff; }
+.p-story { border-top: 1px solid var(--ink); margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.25rem; }
+.p-cover + .p-story, .p-story.tight { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.p-story h3 { color: var(--ink); }
+.p-story p { color: var(--ink); font-size: 1.02rem; }
+.g-head { border-top-color: var(--ink); }
+.g-head .label { color: var(--ink); }
+.p-credits { border-top-color: var(--ink); }
+.next { background: var(--cobalt); color: #fff; border-top: 0; }
+.next:hover { background: #21448a; }
+.next .label { color: rgba(255,255,255,0.75); }
+.next .t { font-family: var(--serif); font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 6rem); letter-spacing: -0.012em; line-height: 0.86; }
+.next .t span { color: var(--sky); font-family: var(--sans); font-size: 0.6em; }
+.next + .site-footer { background: var(--cobalt); color: #fff; border-color: rgba(255,255,255,0.2); }
+.next + .site-footer .label { color: rgba(255,255,255,0.65); }
+
+@media (max-width: 640px) {
+  .hero-top span:nth-child(2) { display: none; }
+  .site-nav { gap: 0.3rem; }
+  .card-title { font-size: 2rem; }
+}
+/* keep a peek of the work cards on first load */
+.hero { padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem); }
+.hero-top { margin-bottom: clamp(2rem, 4.5vw, 3.5rem); }
+.hero-intro { max-width: 52ch; }
+.status { margin-top: 1.5rem; }
+#work { padding-top: clamp(2rem, 3.5vw, 2.75rem); }
+#work .section-head { margin-bottom: clamp(1.5rem, 2.5vw, 2rem); }
+.section-head .label { white-space: nowrap; }

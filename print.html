@@ -4,7 +4,7 @@
   <link rel="icon" href="img/favicon-k.svg" type="image/svg+xml">
 <meta charset="utf-8">
 <title>Katie Williamson — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   /* Condensed PDF portfolio, styled to match the website. Generated from js/data.js —
      run the export command in README to rebuild portfolio.pdf.
@@ -84,11 +84,50 @@
   .contact h2 .accent { color: #7ecaef; }
   .contact .email { display: inline-block; margin-top: .3in; font-size: 18pt; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 3px; }
   .contact .links { display: flex; gap: .3in; margin-top: .3in; font-size: 9.5pt; color: rgba(255,255,255,.85); }
+
+  /* Editorial refresh (matches the website) */
+  body { font-family: "Inter Tight", Arial, sans-serif; }
+  .label { font-family: "Inter Tight", Arial, sans-serif; font-weight: 500; font-size: 6.8pt; letter-spacing: .01em; }
+  .brand { color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; }
+  .head { align-items: flex-end; border-bottom-color: var(--ink); }
+  .head h2, .proj h2, .contact h2 { font-family: "Instrument Serif", serif; font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .84; }
+  .head h2 { font-size: 46pt; }
+  .head .label { color: var(--ink); }
+  .meta { border-top-color: var(--ink); }
+  .cover { background: var(--dark); color: #fff; }
+  .cover .brand { color: #fff; }
+  .cover .label { color: rgba(255,255,255,.7); }
+  .cover .meta { border-top-color: rgba(255,255,255,.35); }
+  .cover h1 { font-weight: 600; text-transform: uppercase; letter-spacing: -.05em; line-height: .88; font-size: 64pt; max-width: 9.8in; }
+  .cover h1 .accent { text-transform: none; color: #7ecaef; font-size: 1.08em; letter-spacing: -.015em; }
+  .cover .intro { color: #fff; font-size: 13pt; line-height: 1.35; max-width: 6in; }
+  .cover .status { display: inline-block; margin: .22in 0 0; background: #fff; color: var(--ink); padding: 1px 5px; font-size: 8.5pt; font-weight: 500; text-transform: uppercase; }
+  .cover .status i { display: none; }
+  .about { background: #7ecaef; }
+  .about .label { color: rgba(0,0,0,.62); }
+  .about .head .label { color: var(--ink); }
+  .about p { color: var(--ink); }
+  .about p:first-child { font-weight: 600; letter-spacing: -.03em; line-height: 1.08; font-size: 15pt; }
+  .about .meta, .about .exp div, .about .exp div:last-child { border-color: rgba(0,0,0,.25); }
+  .about img { border-radius: 12px; }
+  .index li { font-family: "Instrument Serif", serif; font-weight: 400; text-transform: uppercase; font-size: 19pt; letter-spacing: -.005em; line-height: 1; border-bottom-color: var(--ink); }
+  .index li .tags { font-family: "Inter Tight", Arial, sans-serif; text-transform: uppercase; font-size: 6.8pt; font-weight: 500; color: var(--ink); }
+  .proj h2 { font-size: 34pt; }
+  .proj .sum { color: var(--ink); }
+  .proj .txt { color: var(--ink); }
+  .proj .txt b { font-family: "Inter Tight", Arial, sans-serif; font-weight: 500; letter-spacing: .01em; color: var(--muted); }
+  .proj .imgs div, .proj .imgs div.strip img, .proj .imgs.wide div:first-child img { border-radius: 12px; }
+  .contact h2 { font-size: 72pt; }
+  .contact .brand { color: #fff; }
+  .proj .imgs:not(.wide) { grid-template-rows: 58% minmax(0, 1fr); }
+  .proj .imgs div { min-height: 0; }
+  .proj .imgs:not(.wide) > div { aspect-ratio: auto !important; }
+  .contact h2 .accent { text-transform: none; }
 </style>
 </head>
 <body>
 <div id="doc"></div>
-<script src="js/data.js?v=1796930233"></script>
+<script src="js/data.js?v=1796930845"></script>
 <script>
 (function () {
   const S = SITE, P = PROJECTS;
@@ -103,9 +142,9 @@
   pages.push(`<section class="page cover">
     <div class="top">${brand}<span class="label">Portfolio ${new Date().getFullYear()}</span></div>
     <div>
-      <p class="status"><i></i>Open to new roles</p>
       <h1>Visual design that <span class="accent">adapts.</span></h1>
       <p class="intro">${esc(S.intro)}</p>
+      <p class="status"><i></i>Open to new roles</p>
     </div>
     <div class="meta">
       <div><span class="label">Currently</span>${esc(S.title)}, Sur la table</div>

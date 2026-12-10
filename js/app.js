@@ -60,9 +60,12 @@
       ${header()}
       <section class="hero" id="top">
         <div class="wrap">
+          <div class="hero-top label"><span>Portfolio © ${new Date().getFullYear()}</span><span>${esc(S.title)}</span><span>${esc(S.location)}</span></div>
           <h1>Visual design that <span class="accent typed" aria-live="off">${VERBS.map((v) => `<span class="ghost" aria-hidden="true">${v[0]}.</span>`).join("")}<span class="live"><span class="verb-word">${VERBS[0][0]}</span><span class="caret" aria-hidden="true"></span>.</span></span></h1>
-          <p class="hero-intro">${esc(S.intro)}</p>
-          <p class="status"><i></i>Open to new roles</p>
+          <div class="hero-foot">
+            <p class="hero-intro">${esc(S.intro)}</p>
+            <p class="status"><i></i>Open to new roles</p>
+          </div>
         </div>
       </section>
 
